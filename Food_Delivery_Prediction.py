@@ -29,7 +29,8 @@ df["Distance_km"] = df["Distance_km"].fillna(df["Distance_km"].median())
 df["Delivery_Time_min"] = df["Delivery_Time_min"].fillna(df["Delivery_Time_min"].median())
 df["Preparation_Time_min"] = df["Preparation_Time_min"].fillna(df["Preparation_Time_min"].median())
 
-# Fill missing text with the most common value (mode)
+
+
 df["Weather"] = df["Weather"].fillna(df["Weather"].mode()[0])
 df["Traffic_Level"] = df["Traffic_Level"].fillna(df["Traffic_Level"].mode()[0])
 df["Vehicle_Type"] = df["Vehicle_Type"].fillna(df["Vehicle_Type"].mode()[0])
