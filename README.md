@@ -1,5 +1,14 @@
 # 🍕 Food Delivery Time Prediction Using Machine Learning
 
+> **In one minute:** A machine-learning project that compares regression models to estimate food delivery time and exposes predictions through a Streamlit interface.
+>
+> **Who this is for:** Learners exploring regression, feature preparation, model comparison and interactive ML demos.
+>
+> **Quick start:** Install `requirements.txt`, then run the training script or launch the Streamlit app as described below.
+>
+> **Explore:** Start with the features and workflow below, then follow the setup instructions before running the project.
+
+
 A Machine Learning project that predicts food delivery time based on factors such as distance, weather, traffic conditions, preparation time, courier experience, and vehicle type. The project compares **Linear Regression** and **Decision Tree Regression**, and includes a **Streamlit web application** for real-time predictions.
 
 ## 🚀 Live Demo
