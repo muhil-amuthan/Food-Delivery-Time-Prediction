@@ -15,6 +15,9 @@ A Machine Learning project that predicts food delivery time based on factors suc
 
 🌐 **Streamlit App:** https://food-delivery-time-prediction-0728.streamlit.app/
 
+- **Source Code:** [GitHub Repository](https://github.com/muhil-amuthan/Food-Delivery-Time-Prediction)
+- **Portfolio:** [Muhil Amuthan Portfolio](https://muhil-dev.vercel.app)
+
 ---
 
 ## 📌 Features
