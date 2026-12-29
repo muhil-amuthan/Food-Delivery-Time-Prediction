@@ -1,176 +1,39 @@
-# 🍕 Food Delivery Time Prediction Using Machine Learning
+# Food delivery time prediction
 
-> **In one minute:** A machine-learning project that compares regression models to estimate food delivery time and exposes predictions through a Streamlit interface.
->
-> **Who this is for:** Learners exploring regression, feature preparation, model comparison and interactive ML demos.
->
-> **Quick start:** Install `requirements.txt`, then run the training script or launch the Streamlit app as described below.
->
-> **Explore:** Start with the features and workflow below, then follow the setup instructions before running the project.
+Estimate delivery time in minutes and compare two ways to make that prediction. The training script fits linear regression and a decision tree on the same split, then saves the model with the higher test R² for the Streamlit app.
 
+[Streamlit demo](https://food-delivery-time-prediction-0728.streamlit.app/) · [Project report](Project_Report.pdf) · [Dataset](Food_Delivery_Times.csv)
 
-A Machine Learning project that predicts food delivery time based on factors such as distance, weather, traffic conditions, preparation time, courier experience, and vehicle type. The project compares **Linear Regression** and **Decision Tree Regression**, and includes a **Streamlit web application** for real-time predictions.
+## Run the estimator
 
-## 🚀 Live Demo
-
-🌐 **Streamlit App:** https://food-delivery-time-prediction-0728.streamlit.app/
-
-- **Source Code:** [GitHub Repository](https://github.com/muhil-amuthan/Food-Delivery-Time-Prediction)
-- **Portfolio:** [Muhil Amuthan Portfolio](https://muhil-dev.vercel.app)
-
-- **Source Code:** [GitHub Repository](https://github.com/muhil-amuthan/Food-Delivery-Time-Prediction)
-- **Portfolio:** [Muhil Amuthan Portfolio](https://muhil-dev.vercel.app)
-
----
-
-## 📌 Features
-
-- Data preprocessing and cleaning
-- Exploratory Data Analysis (EDA)
-- Linear Regression model
-- Decision Tree Regression model
-- Model performance comparison
-- Real-time prediction using Streamlit
-- User-friendly web interface
-
----
-
-## 🛠️ Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Streamlit
-- Joblib
-
----
-
-## 📂 Project Structure
-
-```text
-Food_Delivery_Time_Prediction/
-│
-├── Food_Delivery_Times.csv
-├── Food_Delivery_Prediction.py
-├── app.py
-├── delivery_model.pkl
-├── encoders.pkl
-├── requirements.txt
-├── README.md
-├── Project_Report.pdf
-└── screenshots/
-```
-
----
-
-## 📊 Dataset Features
-
-- Order_ID
-- Distance_km
-- Weather
-- Traffic_Level
-- Time_of_Day
-- Vehicle_Type
-- Preparation_Time_min
-- Courier_Experience_yrs
-- Delivery_Time_min (Target Variable)
-
----
-
-## 🤖 Machine Learning Models
-
-### Linear Regression
-Predicts delivery time using a linear relationship between input features and the target variable.
-
-### Decision Tree Regression
-Learns complex relationships between features to improve prediction accuracy.
-
----
-
-## 📈 Evaluation Metrics
-
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-
----
-
-## 🚀 Installation
-
-Clone the repository:
+The repository includes a saved model and category encoders. Use Python 3 in a virtual environment and load only trusted model files. The example uses a macOS or Linux shell.
 
 ```bash
 git clone https://github.com/muhil-amuthan/Food-Delivery-Time-Prediction.git
-```
-
-Move into the project folder:
-
-```bash
 cd Food-Delivery-Time-Prediction
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-Install dependencies:
+Open the local URL printed by Streamlit. Try changing only the distance or traffic level while keeping the rest of the order fixed. The app uses the values you enter for traffic and weather.
 
-```bash
-pip install -r requirements.txt
-```
+## Reproduce the model comparison
 
-Run the training script:
+Run the following command from the repository root. Close each Matplotlib window to continue through the charts, or set `MPLBACKEND=Agg` for a headless run.
 
 ```bash
 python Food_Delivery_Prediction.py
 ```
 
-Run the Streamlit application:
+1. The [training script](Food_Delivery_Prediction.py) drops duplicates and order IDs, handles missing values and encodes weather, traffic, time of day and vehicle type.
+2. Distance, preparation time and courier experience complete the seven inputs. The target is `Delivery_Time_min`.
+3. Both models use an 80/20 split with seed 42. Compare mean absolute error and root mean squared error in minutes. R² measures fit relative to a constant prediction.
+4. Training overwrites `delivery_model.pkl` and `encoders.pkl`. Restart the [app](app.py) to load the new pair. Retraining also helps when saved files are incompatible with your scikit-learn version.
 
-```bash
-streamlit run app.py
-```
+## Evaluation limits
 
----
+The script fits preprocessing before splitting the data and uses the test score to choose a model. For an independent estimate of future performance, fit preprocessing on training rows, select the model on a validation split and reserve a separate test set for the final comparison.
 
-## 📷 Screenshots
-
-### Home Page
-
-_Add a screenshot here_
-
-### Prediction Result
-
-_Add a screenshot here_
-
-### Model Comparison
-
-_Add a screenshot here_
-
----
-
-## 🌐 Live Application
-
-👉 https://food-delivery-time-prediction-0728.streamlit.app/
-
----
-
-## 📌 Future Improvements
-
-- Random Forest Regression
-- XGBoost Regression
-- Live Traffic API Integration
-- Weather API Integration
-- Cloud Deployment
-- Mobile Application
-
----
-
-## 👨‍💻 Author
-
-**Muhil Amuthan**
-
-GitHub: https://github.com/muhil-amuthan
-
----
-
-⭐ If you found this project useful, please consider starring the repository.
+[Muhil Amuthan M](https://github.com/muhil-amuthan) · [Portfolio](https://muhil-dev.vercel.app/)
